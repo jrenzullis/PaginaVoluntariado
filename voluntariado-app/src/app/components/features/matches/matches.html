@@ -1,0 +1,199 @@
+<div class="matches-container">
+    <h1 class="page-title">Matches</h1>
+
+    <div class="controls-row">
+        <div class="tabs">
+            <button class="tab" [class.active]="activeTab === 'pendientes'" (click)="activeTab = 'pendientes'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                Pendientes <span class="badge">{{ pendingCount }}</span>
+            </button>
+            <button class="tab" [class.active]="activeTab === 'completados'" (click)="activeTab = 'completados'">
+                Completados
+            </button>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <div class="section-header">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span>Matches Pendientes</span>
+        </div>
+
+        <div class="actions-right">
+            <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Buscar Match" [(ngModel)]="searchTerm">
+            </div>
+            <button class="btn-create">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Crear Match
+            </button>
+        </div>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">Cargando matches...</div>
+
+    <div class="matches-list" *ngIf="!loading">
+        <div class="match-card" *ngFor="let match of filteredMatches">
+            <div class="match-row">
+                <!-- Volunteer Column -->
+                <div class="match-column volunteer-column">
+                    <div class="column-header">
+                        <div class="avatar">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div class="info">
+                            <h3>{{ match.volunteerName }}</h3>
+                            <p class="email">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                                {{ match.volunteerEmail || 'maria.garcia@gmail.com' }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span class="label">Habilidades:</span>
+                            <div class="badges">
+                                <span class="badge"
+                                    *ngFor="let skill of match.volunteerSkills || ['Educación', 'Comunicación', 'Inglés']">{{
+                                    skill }}</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span class="label">Disponibilidad:</span>
+                            <span class="value">Fines de semana</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="label">Intereses:</span>
+                            <div class="badges">
+                                <span class="badge"
+                                    *ngFor="let interest of match.volunteerInterests || ['Educación', 'Niños']">{{
+                                    interest }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Organization Column -->
+                <div class="match-column organization-column">
+                    <div class="column-header">
+                        <div class="avatar org-avatar">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div class="info">
+                            <h3>{{ match.organizationName }}</h3>
+                            <p class="email">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                                {{ match.organizationEmail || 'hogares.verdes@gmail.org' }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="detail-group">
+                        <p class="description">{{ match.description || 'Necesitamos una profesora para educación a niños
+                            con dificultades' }}</p>
+                        <div class="detail-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span class="label">Horario:</span>
+                            <span class="value">Fines de semana</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span class="label">Necesidades:</span>
+                            <div class="badges">
+                                <span class="badge"
+                                    *ngFor="let need of match.organizationNeeds || ['Educación', 'Comunicación', 'Inglés']">{{
+                                    need }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="match-actions" *ngIf="activeTab === 'pendientes'">
+                <button class="btn-accept" (click)="acceptMatch(match.id)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    Aceptar
+                </button>
+                <button class="btn-reject" (click)="rejectMatch(match.id)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    Rechazar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

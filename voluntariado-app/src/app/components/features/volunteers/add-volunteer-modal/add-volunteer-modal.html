@@ -1,0 +1,71 @@
+<div class="modal-overlay" (click)="onClose()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h2>Añadir Nuevo Voluntario</h2>
+            <button class="btn-close" (click)="onClose()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <form [formGroup]="volunteerForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="name">Nombre Completo</label>
+                <input type="text" id="name" formControlName="name" placeholder="Ej. Juan Pérez">
+                <div class="error" *ngIf="volunteerForm.get('name')?.touched && volunteerForm.get('name')?.invalid">
+                    El nombre es obligatorio
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" formControlName="email" placeholder="Ej. juan@email.com">
+                <div class="error" *ngIf="volunteerForm.get('email')?.touched && volunteerForm.get('email')?.invalid">
+                    Introduce un email válido
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="skills">Habilidades (separadas por comas)</label>
+                <input type="text" id="skills" formControlName="skills"
+                    placeholder="Ej. Inglés, Cocina, Primeros Auxilios">
+                <div class="error" *ngIf="volunteerForm.get('skills')?.touched && volunteerForm.get('skills')?.invalid">
+                    Las habilidades son obligatorias
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="availability">Disponibilidad</label>
+                <select id="availability" formControlName="availability">
+                    <option value="">Selecciona una opción</option>
+                    <option value="Mañanas">Mañanas</option>
+                    <option value="Tardes">Tardes</option>
+                    <option value="Fines de semana">Fines de semana</option>
+                    <option value="Flexible">Flexible</option>
+                </select>
+                <div class="error"
+                    *ngIf="volunteerForm.get('availability')?.touched && volunteerForm.get('availability')?.invalid">
+                    La disponibilidad es obligatoria
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="interests">Intereses (separados por comas)</label>
+                <input type="text" id="interests" formControlName="interests"
+                    placeholder="Ej. Educación, Medio Ambiente, Mayores">
+                <div class="error"
+                    *ngIf="volunteerForm.get('interests')?.touched && volunteerForm.get('interests')?.invalid">
+                    Los intereses son obligatorios
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" (click)="onClose()">Cancelar</button>
+                <button type="submit" class="btn-save" [disabled]="volunteerForm.invalid">Guardar Voluntario</button>
+            </div>
+        </form>
+    </div>
+</div>

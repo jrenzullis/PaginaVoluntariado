@@ -1,0 +1,228 @@
+.volunteers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    .page-title {
+        text-align: center;
+        color: var(--primary-color);
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .controls-row {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1rem;
+
+        .tabs {
+            background: white;
+            padding: 0.25rem;
+            border-radius: 2rem;
+            display: flex;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e5e7eb;
+
+            .tab {
+                padding: 0.5rem 1.5rem;
+                border-radius: 1.5rem;
+                border: none;
+                background: transparent;
+                color: var(--text-secondary);
+                font-weight: 500;
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                transition: all 0.2s;
+
+                &.active {
+                    background-color: var(--primary-color);
+                    color: white;
+
+                    .badge {
+                        background-color: var(--danger);
+                        color: white;
+                    }
+                }
+
+                .badge {
+                    background-color: #e5e7eb;
+                    color: var(--text-secondary);
+                    font-size: 0.75rem;
+                    padding: 0.1rem 0.4rem;
+                    border-radius: 1rem;
+                }
+            }
+        }
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        h2 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            &::before {
+                content: '';
+                display: inline-block;
+                width: 24px;
+                height: 24px;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231f2937' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'%3E%3C/path%3E%3Ccircle cx='9' cy='7' r='4'%3E%3C/circle%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'%3E%3C/path%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'%3E%3C/path%3E%3C/svg%3E");
+                background-size: contain;
+                background-repeat: no-repeat;
+            }
+        }
+
+        .btn-add {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-sm);
+
+            &:hover {
+                background-color: var(--secondary-color);
+            }
+        }
+    }
+
+    .volunteers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .volunteer-card {
+        background: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-sm);
+        padding: 1.5rem;
+        border: 1px solid #f3f4f6;
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+
+            .user-info {
+                display: flex;
+                gap: 1rem;
+
+                .avatar {
+                    width: 48px;
+                    height: 48px;
+                    background-color: var(--primary-color);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                }
+
+                .details {
+                    h3 {
+                        font-size: 1.1rem;
+                        color: var(--primary-color);
+                        margin-bottom: 0.25rem;
+                    }
+
+                    .email {
+                        font-size: 0.85rem;
+                        color: var(--text-secondary);
+                        display: flex;
+                        align-items: center;
+                        gap: 0.25rem;
+                    }
+                }
+            }
+
+            .actions {
+                display: flex;
+                gap: 0.5rem;
+
+                button {
+                    padding: 0.4rem 0.8rem;
+                    border-radius: 0.5rem;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.25rem;
+
+                    &.btn-accept {
+                        background-color: var(--primary-color);
+                        color: white;
+                        border: none;
+                    }
+
+                    &.btn-reject {
+                        background-color: white;
+                        color: var(--text-secondary);
+                        border: 1px solid #e5e7eb;
+                    }
+                }
+            }
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+
+            .info-row {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.85rem;
+
+                .label {
+                    color: var(--primary-color);
+                    font-weight: 600;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.25rem;
+                    min-width: 100px;
+                }
+
+                .text {
+                    color: var(--text-main);
+                }
+
+                .tags {
+                    display: flex;
+                    gap: 0.5rem;
+                    flex-wrap: wrap;
+
+                    .tag {
+                        background-color: #eff6ff;
+                        color: var(--primary-color);
+                        padding: 0.1rem 0.5rem;
+                        border-radius: 0.25rem;
+                        font-size: 0.75rem;
+                        font-weight: 500;
+
+                        &.gray {
+                            background-color: #f3f4f6;
+                            color: var(--text-secondary);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

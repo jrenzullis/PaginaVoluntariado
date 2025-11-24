@@ -1,0 +1,61 @@
+<div class="organizations-container">
+    <h1 class="page-title">Organizaciones</h1>
+
+    <div class="controls-row">
+        <div class="tabs">
+            <button class="tab" [class.active]="activeTab === 'pendientes'" (click)="activeTab = 'pendientes'">
+                Pendientes <span class="badge">{{ pendingCount }}</span>
+            </button>
+            <button class="tab" [class.active]="activeTab === 'aprobadas'" (click)="activeTab = 'aprobadas'">
+                Aprobadas
+            </button>
+        </div>
+        <button class="btn-add" (click)="openAddModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Añadir Organización
+        </button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">Cargando organizaciones...</div>
+
+    <div class="organizations-grid" *ngIf="!loading">
+        <div class="organization-card" *ngFor="let org of filteredOrganizations">
+            <div class="card-header">
+                <div class="org-info">
+                    <div class="avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <div class="details">
+                        <h3>{{ org.name }}</h3>
+                        <p class="type">
+                            <span class="badge-type">{{ org.type }}</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="actions" *ngIf="org.status === 'pending'">
+                    <button class="btn-accept" (click)="accept(org.id)">Aceptar</button>
+                    <button class="btn-reject" (click)="reject(org.id)">Rechazar</button>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <p class="location"><strong>Ubicación:</strong> {{ org.location }}</p>
+                <p class="description">{{ org.description }}</p>
+                <div class="needs">
+                    <span class="tag" *ngFor="let need of org.needs">{{ need }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <app-add-organization-modal *ngIf="showAddModal" (close)="closeAddModal()" (save)="onSaveOrganization($event)">
+    </app-add-organization-modal>
+</div>

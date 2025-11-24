@@ -1,0 +1,169 @@
+<div class="dashboard-container" *ngIf="metrics">
+    <h1 class="page-title">Dashboard</h1>
+
+    <!-- Top Stats Row -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-content">
+                <span class="label">VOLUNTARIOS</span>
+                <span class="value">{{ metrics.volunteers.total }}</span>
+                <span class="sub-text">+{{ metrics.volunteers.pending }} Pendientes</span>
+            </div>
+            <div class="icon-circle blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-content">
+                <span class="label">ORGANIZACIONES</span>
+                <span class="value">{{ metrics.organizations.total }}</span>
+                <span class="sub-text">+{{ metrics.organizations.pending }} Pendientes</span>
+            </div>
+            <div class="icon-circle blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-content">
+                <span class="label">TOTAL MATCHES</span>
+                <span class="value">{{ metrics.matches.total }}</span>
+            </div>
+            <div class="icon-circle blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-content">
+                <span class="label">PENDIENTES</span>
+                <span class="value">{{ metrics.matches.pending }}</span>
+            </div>
+            <div class="icon-circle blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Row -->
+    <div class="status-grid">
+        <div class="status-card">
+            <div class="status-content">
+                <span class="label">COMPLETADOS</span>
+                <span class="value">{{ metrics.status.completed }}</span>
+                <span class="sub-text">Voluntariados Terminados</span>
+            </div>
+            <div class="icon-circle dark-blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="status-card">
+            <div class="status-content">
+                <span class="label">PENDIENTES</span>
+                <span class="value">{{ metrics.status.pending }}</span>
+                <span class="sub-text">Esperando Respuesta</span>
+            </div>
+            <div class="icon-circle dark-blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="status-card">
+            <div class="status-content">
+                <span class="label">ACEPTADOS</span>
+                <span class="value">{{ metrics.status.accepted }}</span>
+                <span class="sub-text">En Progreso</span>
+            </div>
+            <div class="icon-circle dark-blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="bottom-grid">
+        <div class="card chart-card">
+            <h3>Distribución de Matches</h3>
+            <p class="subtitle">Estado actual de los matches</p>
+
+            <div class="chart-placeholder">
+                <div class="chart-row">
+                    <span>Pendientes</span>
+                    <div class="bar-bg">
+                        <div class="bar" [style.width.%]="(metrics.matches.pending / metrics.matches.total) * 100">
+                        </div>
+                    </div>
+                    <span>{{ metrics.matches.pending }}</span>
+                </div>
+                <div class="chart-row">
+                    <span>Aceptados</span>
+                    <div class="bar-bg">
+                        <div class="bar" [style.width.%]="(metrics.status.accepted / metrics.matches.total) * 100">
+                        </div>
+                    </div>
+                    <span>{{ metrics.status.accepted }}</span>
+                </div>
+                <div class="chart-row">
+                    <span>Completados</span>
+                    <div class="bar-bg">
+                        <div class="bar" [style.width.%]="(metrics.status.completed / metrics.matches.total) * 100">
+                        </div>
+                    </div>
+                    <span>{{ metrics.status.completed }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card info-card">
+            <h3>Información Rápida</h3>
+            <p class="subtitle">Métricas principales</p>
+
+            <div class="metric-box">
+                <span>Tasa de Aceptación</span>
+                <span class="metric-value">{{ metrics.rates.acceptance }}%</span>
+            </div>
+
+            <div class="metric-box">
+                <span>Tasa de Finalización</span>
+                <span class="metric-value">{{ metrics.rates.completion }}%</span>
+            </div>
+        </div>
+    </div>
+</div>
+<div *ngIf="!metrics" class="loading">Cargando...</div>

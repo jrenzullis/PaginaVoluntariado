@@ -1,0 +1,137 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    background-color: white;
+    box-shadow: var(--shadow-sm);
+    height: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--primary-color);
+
+        .logo-icon {
+            color: var(--primary-color);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+
+            .main {
+                font-size: 0.8rem;
+                color: var(--text-secondary);
+            }
+
+            .sub {
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: var(--primary-color);
+            }
+        }
+    }
+
+    .role-switcher {
+        display: flex;
+        gap: 0.5rem;
+        margin-right: auto;
+        margin-left: 2rem;
+
+        .role-btn {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+
+            &:hover {
+                background: rgba(30, 58, 138, 0.1);
+            }
+
+            &.active {
+                background: var(--primary-color);
+                color: white;
+            }
+        }
+    }
+
+    .auth-buttons {
+        display: flex;
+        gap: 0.75rem;
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        .btn-login {
+            background-color: var(--primary-color);
+            color: white;
+
+            &:hover {
+                background-color: #1e3a8a;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 8px rgba(30, 58, 138, 0.2);
+            }
+        }
+
+        .btn-logout {
+            background-color: var(--primary-color);
+            color: white;
+
+            &:hover {
+                background-color: #1e3a8a;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 8px rgba(30, 58, 138, 0.2);
+            }
+        }
+    }
+
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .welcome-text {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #e0e7ff;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}

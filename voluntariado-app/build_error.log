@@ -1,0 +1,195 @@
+[33mÔØ»[39m Building...
+[32mÔ£ö[39m Building...
+Application bundle generation failed. [8.475 seconds] - 2025-11-21T18:31:55.065Z
+
+Ôû▓ [WARNING] NG8113: RouterLink is not used within the template of NavbarComponent [plugin angular-compiler]
+
+    src/app/components/layout/navbar/navbar.component.ts:9:14:
+      9 Ôöé     imports: [RouterLink, RouterLinkActive, CommonModule],
+        ÔòÁ               ~~~~~~~~~~
+
+
+Ôû▓ [WARNING] NG8113: RouterLinkActive is not used within the template of NavbarComponent [plugin angular-compiler]
+
+    src/app/components/layout/navbar/navbar.component.ts:9:26:
+      9 Ôöé     imports: [RouterLink, RouterLinkActive, CommonModule],
+        ÔòÁ                           ~~~~~~~~~~~~~~~~
+
+
+Ôû▓ [WARNING] Deprecation [plugin angular-sass]
+
+    src/app/components/features/matches/matches.scss:137:32:
+      137 Ôöé                     background: darken(#0066cc, 10%);
+          ÔòÁ                                 ^
+
+
+  Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+  Use color.adjust instead.
+  
+  More info and automated migrator: https://sass-lang.com/d/import
+
+
+Ôû▓ [WARNING] Deprecation [plugin angular-sass]
+
+    src/app/components/features/matches/matches.scss:137:32:
+      137 Ôöé                     background: darken(#0066cc, 10%);
+          ÔòÁ                                 ^
+
+
+  darken() is deprecated. Suggestions:
+  
+  color.scale($color, $lightness: -25%)
+  color.adjust($color, $lightness: -10%)
+  
+  More info: https://sass-lang.com/d/color-functions
+
+
+Ôû▓ [WARNING] Deprecation [plugin angular-sass]
+
+    src/app/components/features/matches/matches.scss:287:36:
+      287 Ôöé                         background: darken(#0066cc, 10%);
+          ÔòÁ                                     ^
+
+
+  Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+  Use color.adjust instead.
+  
+  More info and automated migrator: https://sass-lang.com/d/import
+
+
+Ôû▓ [WARNING] Deprecation [plugin angular-sass]
+
+    src/app/components/features/matches/matches.scss:287:36:
+      287 Ôöé                         background: darken(#0066cc, 10%);
+          ÔòÁ                                     ^
+
+
+  darken() is deprecated. Suggestions:
+  
+  color.scale($color, $lightness: -25%)
+  color.adjust($color, $lightness: -10%)
+  
+  More info: https://sass-lang.com/d/color-functions
+
+
+Ôû▓ [WARNING] Deprecation [plugin angular-sass]
+
+    src/app/components/features/opportunities/opportunities.scss:135:32:
+      135 Ôöé                     background: darken(#1a237e, 5%);
+          ÔòÁ                                 ^
+
+
+  Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+  Use color.adjust instead.
+  
+  More info and automated migrator: https://sass-lang.com/d/import
+
+
+Ôû▓ [WARNING] Deprecation [plugin angular-sass]
+
+    src/app/components/features/opportunities/opportunities.scss:135:32:
+      135 Ôöé                     background: darken(#1a237e, 5%);
+          ÔòÁ                                 ^
+
+
+  darken() is deprecated. Suggestions:
+  
+  color.scale($color, $lightness: -16.7763157895%)
+  color.adjust($color, $lightness: -5%)
+  
+  More info: https://sass-lang.com/d/color-functions
+
+
+Ôû▓ [WARNING] Deprecation [plugin angular-sass]
+
+    src/app/components/features/opportunities/opportunities.scss:190:36:
+      190 Ôöé                         background: darken(#1a237e, 10%);
+          ÔòÁ                                     ^
+
+
+  Global built-in functions are deprecated and will be removed in Dart Sass 3.0.0.
+  Use color.adjust instead.
+  
+  More info and automated migrator: https://sass-lang.com/d/import
+
+
+Ôû▓ [WARNING] Deprecation [plugin angular-sass]
+
+    src/app/components/features/opportunities/opportunities.scss:190:36:
+      190 Ôöé                         background: darken(#1a237e, 10%);
+          ÔòÁ                                     ^
+
+
+  darken() is deprecated. Suggestions:
+  
+  color.scale($color, $lightness: -33.5526315789%)
+  color.adjust($color, $lightness: -10%)
+  
+  More info: https://sass-lang.com/d/color-functions
+
+
+X [ERROR] NG5002: Unexpected closing tag ":svg:svg". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/components/layout/navbar/navbar.component.html:2:0:
+      2 Ôöé </svg>
+        ÔòÁ ~~~~~~
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/components/layout/navbar/navbar.component.ts:10:17:
+      10 Ôöé     templateUrl: './navbar.component.html',
+         ÔòÁ                  ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/components/layout/navbar/navbar.component.html:3:0:
+      3 Ôöé </div>
+        ÔòÁ ~~~~~~
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/components/layout/navbar/navbar.component.ts:10:17:
+      10 Ôöé     templateUrl: './navbar.component.html',
+         ÔòÁ                  ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "a". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/components/layout/navbar/navbar.component.html:5:0:
+      5 Ôöé </a>
+        ÔòÁ ~~~~
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/components/layout/navbar/navbar.component.ts:10:17:
+      10 Ôöé     templateUrl: './navbar.component.html',
+         ÔòÁ                  ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/components/layout/navbar/navbar.component.html:6:0:
+      6 Ôöé </div>
+        ÔòÁ ~~~~~~
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/components/layout/navbar/navbar.component.ts:10:17:
+      10 Ôöé     templateUrl: './navbar.component.html',
+         ÔòÁ                  ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "nav". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/components/layout/navbar/navbar.component.html:34:0:
+      34 Ôöé </nav>
+         ÔòÁ ~~~~~~
+
+  Error occurs in the template of component NavbarComponent.
+
+    src/app/components/layout/navbar/navbar.component.ts:10:17:
+      10 Ôöé     templateUrl: './navbar.component.html',
+         ÔòÁ                  ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+

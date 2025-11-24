@@ -1,0 +1,120 @@
+<div class="volunteers-container">
+    <h1 class="page-title">Voluntarios</h1>
+
+    <div class="controls-row">
+        <div class="tabs">
+            <button class="tab" [class.active]="activeTab === 'pendientes'" (click)="activeTab = 'pendientes'">
+                Pendientes <span class="badge">{{ pendingCount }}</span>
+            </button>
+            <button class="tab" [class.active]="activeTab === 'aprobados'" (click)="activeTab = 'aprobados'">
+                Aprobados
+            </button>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2>Voluntarios {{ activeTab === 'pendientes' ? 'Pendientes' : 'Aprobados' }}</h2>
+        <button class="btn-add" (click)="openAddModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Añadir Voluntario
+        </button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">Cargando voluntarios...</div>
+
+    <div class="volunteers-grid" *ngIf="!loading">
+        <div class="volunteer-card" *ngFor="let volunteer of filteredVolunteers">
+            <div class="card-header">
+                <div class="user-info">
+                    <div class="avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="details">
+                        <h3>{{ volunteer.name }}</h3>
+                        <p class="email">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            {{ volunteer.email }}
+                        </p>
+                    </div>
+                </div>
+                <div class="actions" *ngIf="volunteer.status === 'pending'">
+                    <button class="btn-accept" (click)="accept(volunteer.id)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Aceptar
+                    </button>
+                    <button class="btn-reject" (click)="reject(volunteer.id)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        Rechazar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="info-row">
+                    <span class="label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Habilidades:
+                    </span>
+                    <div class="tags">
+                        <span class="tag" *ngFor="let skill of volunteer.skills">{{ skill }}</span>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        Disponibilidad:
+                    </span>
+                    <span class="text">{{ volunteer.availability }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                            </path>
+                        </svg>
+                        Intereses:
+                    </span>
+                    <div class="tags">
+                        <span class="tag gray" *ngFor="let interest of volunteer.interests">{{ interest }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <app-add-volunteer-modal *ngIf="showAddModal" (close)="closeAddModal()" (save)="onSaveVolunteer($event)">
+    </app-add-volunteer-modal>
+</div>
